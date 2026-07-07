@@ -1,0 +1,55 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: f1-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: f1-api
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      DEBUG: "false"
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      REDIS_URL: redis://redis:6379/0
+      REDIS_ANOMALY_CHANNEL: anomaly_alerts
+      # Reach Ollama running natively on the Mac host (Apple Silicon MPS).
+      OLLAMA_HOST: http://host.docker.internal:11434
+      OLLAMA_MODEL: phi3
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: f1-frontend
+    command: >
+      streamlit run frontend/dashboard.py
+      --server.port=8501
+      --server.address=0.0.0.0
+      --browser.gatherUsageStats=false
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    environment:
+      # Streamlit calls the API over the internal Docker network.
+      API_BASE_URL: http://api:8000
+    restart: unless-stopped

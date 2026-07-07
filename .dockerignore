@@ -1,0 +1,49 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Version control & IDE
+.git/
+.gitignore
+.idea/
+.vscode/
+.cursor/
+*.swp
+*.swo
+
+# Environment secrets (inject via compose)
+.env
+.env.*
+
+# FastF1 cache & large local datasets
+.f1_cache/
+cache/
+data/raw/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs & build output
+*.log
+build/
+dist/
+
+# Docker files (not needed inside image)
+docker-compose*.yml
+Dockerfile*
+
+# Keep models/ — trained ONNX, scaler, and metadata are copied into the image.

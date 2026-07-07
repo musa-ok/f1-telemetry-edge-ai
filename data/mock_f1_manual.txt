@@ -1,0 +1,52 @@
+F1 Race Engineering Troubleshooting Manual (Extract)
+=====================================================
+
+Rule 001 — Clutch Slip
+If RPM is very high but Speed is dropping, it indicates clutch slip.
+Symptoms: RPM above 11000, Speed decreasing, Throttle applied above 70 percent.
+Action: Box immediately. Do not push another lap. Switch to spare clutch assembly.
+
+Rule 002 — Brake Temperature
+If brake temperature exceeds limits or Brake input stays above 80 percent while Speed remains high, thermal degradation is likely.
+Symptoms: Heavy braking into consecutive corners, Brake above 80, Speed still above 200 km/h.
+Action: Increase brake bias forward by one click. Manage brake temps with lift-and-coast.
+
+Rule 003 — Engine Overspeed
+If RPM exceeds 12500 while nGear is below 6, the engine is overspeeding.
+Symptoms: RPM spike, incorrect gear selection, DRS open on straight.
+Action: Short-shift immediately. Check gearbox mapping. Reduce fuel mixture if permitted.
+
+Rule 004 — Low Speed Under Power
+If Throttle is above 90 percent but Speed remains below 150 km/h, power delivery is compromised.
+Symptoms: High Throttle, low Speed, normal RPM for gear.
+Action: Check MGU-K deployment. Switch to HPP mode 3. Report to pit wall for power unit inspection.
+
+Rule 005 — DRS Failure
+If DRS reads 1 but Speed fails to increase on a straight with Throttle at 100 percent.
+Symptoms: DRS open, Speed plateau below expected, RPM stable.
+Action: Close DRS manually if stuck open. Box for rear wing actuator check if issue persists.
+
+Rule 006 — Gear Selection Anomaly
+If nGear drops unexpectedly while RPM and Speed are mismatched, gearbox sync may be failing.
+Symptoms: Gear hunting between ratios, RPM flare without acceleration.
+Action: Hold current gear. Avoid downshifts under load. Box for gearbox oil pressure check.
+
+Rule 007 — Tyre Temperature Management
+If Speed is stable but lap time degrades with high Throttle corrections, rear tyre overheating is likely.
+Symptoms: Oscillating Throttle, moderate Brake, DRS intermittent.
+Action: Increase rear wing angle one step. Advise driver to smooth inputs through traction zones.
+
+Rule 008 — Brake Bias Emergency
+If Brake input exceeds 95 percent and the car becomes unstable (Speed erratic), front lock-up is probable.
+Symptoms: Maximum Brake pressure, Speed dropping sharply, low nGear.
+Action: Reduce brake bias rearward two clicks. Coach driver to modulate brake pressure.
+
+Rule 009 — Fuel Save Mode
+If RPM is low but driver reports poor driveability with Throttle above 50 percent.
+Symptoms: RPM below 9000, Speed moderate, nGear high.
+Action: Disable fuel save. Switch engine mode to maximum performance.
+
+Rule 010 — General Anomaly
+If telemetry reconstruction error is elevated across multiple channels with no single dominant signal.
+Symptoms: Combined anomaly from autoencoder, mixed sensor deviation.
+Action: Box for full systems scan. Preserve telemetry log for factory analysis.

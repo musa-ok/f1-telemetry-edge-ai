@@ -1,0 +1,30 @@
+# API
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+
+# Telemetry & data
+fastf1>=3.4.0
+pandas>=2.2.0
+pyarrow>=18.0.0
+
+# ML (training scripts only — inference uses ONNX in later layers)
+torch>=2.5.0
+onnx>=1.17.0
+onnxruntime>=1.20.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+
+# Cognitive layer (local Ollama RAG)
+ollama>=0.4.0
+
+# Infrastructure
+redis>=5.2.0
+httpx>=0.28.0
+
+# Frontend
+streamlit>=1.40.0
+
+# Observability
+structlog>=24.4.0
